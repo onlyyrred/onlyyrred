@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#08090c">
+  <meta name="description" content="The online home of yrred. Videos, stories, and whatever I'm into.">
+  <title>yrred</title>
+  <!-- The card shown when the link is shared on WhatsApp, Discord and so on -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="yrred">
+  <meta property="og:title" content="yrred">
+  <meta property="og:description" content="Video edits, Roblox GFX and music. Commissions on WhatsApp.">
+  <meta property="og:url" content="https://yrred.com/">
+  <meta property="og:image" content="https://yrred.com/share.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="yrred, with the profile artwork and two Roblox renders">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400&family=Manrope:wght@200..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=bar-1">
+  <script>
+    // The intro plays once per visit, not on every reload.
+    try { if (sessionStorage.getItem('yrred_intro')) document.documentElement.classList.add('skip-loader'); } catch {}
+  </script>
+  <script src="cookie-consent.js?v=1" defer></script>
+  <script src="motion.js?v=bar-1" defer></script>
+  <script src="camera.js?v=bar-1" defer></script>
+  <script src="app.js?v=bar-1" defer></script>
+</head>
+<body>
+  <div class="loading-screen" id="loading-screen" role="status" aria-label="Loading website">
+    <svg viewBox="0 0 400 170" aria-hidden="true">
+      <clipPath id="loading-clip"><text x="200" y="118" text-anchor="middle">yrred</text></clipPath>
+      <text x="200" y="118" text-anchor="middle" fill="#ffffff1f">yrred</text>
+      <g clip-path="url(#loading-clip)"><g class="loading-level"><path class="loading-wave" fill="#f4f5f8" d="M0 10Q50-8 100 10T200 10T300 10T400 10T500 10T600 10V340H0Z"/></g></g>
+    </svg>
+    <span class="loading-meta" id="loading-percent" aria-hidden="true">0%</span>
+  </div>
+  <script>
+    (() => {
+      const root = document.documentElement;
+      const screen = document.getElementById('loading-screen');
+      const percent = document.getElementById('loading-percent');
+      const announce = () => { root.classList.add('ready'); dispatchEvent(new Event('yrred:ready')); };
+      if (root.classList.contains('skip-loader')) { announce(); return; }
+      let value = 0;
+      let done = false;
+      const show = () => { screen.style.setProperty('--p', value); percent.textContent = `${Math.round(value)}%`; };
+      const timer = setInterval(() => { value += (92 - value) * .09; show(); }, 60);
+      const finish = () => {
+        if (done) return;
+        done = true;
+        clearInterval(timer);
+        value = 100;
+        show();
+        try { sessionStorage.setItem('yrred_intro', '1'); } catch {}
+        setTimeout(() => { screen.classList.add('is-leaving'); announce(); }, 380);
+        setTimeout(() => screen.classList.add('is-gone'), 1600);
+      };
+      // Wait for the page, but never hold a slow connection longer than 3.5s.
+      addEventListener('load', () => setTimeout(finish, 700), { once: true });
+      setTimeout(finish, 3500);
+    })();
+  </script>
+
+  <header class="topbar glass shell">
+    <a class="wordmark" href="#top" aria-label="yrred home">yrred</a>
+    <nav class="topbar-nav" aria-label="Main navigation">
+      <a href="#media">Media</a>
+      <a href="#gfx">GFX</a>
+      <a class="nav-wide" href="#commission">Commission</a>
+      <a href="#latest-section">Latest</a>
+      <a href="#stats">Social</a>
+    </nav>
+  </header>
+
+  <main id="top" data-label="yrred">
+    <section class="intro shell" aria-label="Creator introduction">
+      <h1 class="hero-name" data-letters>yrred</h1>
+      <div class="intro-copy">
+        <p class="creator-status"><span class="live-dot" aria-hidden="true"></span><span id="stats-state">YouTube data</span><span class="creator-handle" id="creator-handle">@onlyyrred</span></p>
+        <p class="bio" id="creator-bio">Videos, stories, and whatever I'm into. Glad you're here.</p>
+        <div class="hero-actions">
+          <a class="contact-link glass" id="contact-link" data-magnetic data-pointer href="mailto:krysderee@gmail.com"><span>Get in touch</span><span aria-hidden="true">↗</span></a>
+          <a class="text-link glass" data-magnetic href="#commission">Commission me <span aria-hidden="true">↓</span></a>
+          <a class="text-link glass" data-magnetic href="#latest-section">Watch latest <span aria-hidden="true">↓</span></a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="creator-avatar" id="creator-avatar"><img id="creator-avatar-image" src="onlyyrred-pfp.jpg?v=blue-pfp-1" width="768" height="768" alt="yrred's profile artwork"></div>
+      </div>
+    </section>
+
+    <section class="about-section" aria-labelledby="about-title">
+      <div class="about-pin shell">
+        <h2 id="about-title" data-split>About me<span>.</span></h2>
+        <p class="about-copy" data-scrub>A 21 year old who started out as <b>0kkDer</b> back in June 2019 before rebranding to <b>onlyyrred</b> in February 2026. What began as just another username turned into <b>an ongoing archive for everything I make:</b> music, visuals, code, and late night experiments. This site is just the <b>central hub for all of it.</b></p>
+      </div>
+    </section>
+
+    <section class="media" id="media" data-label="Media" aria-labelledby="media-title">
+      <div class="media-stage">
+        <h2 class="media-title" id="media-title">Roblox</h2>
+        <!--
+          To add a video, copy one <article class="shot"> block and change the file, title and text.
+          The 3D camera finds it by itself. Any shape works, vertical videos too.
+          poster: a still image shown while the video loads (optional).
+          data-start: the second it starts from the first time, to skip a black opening (optional).
+        -->
+        <article class="shot">
+          <video src="edits/xenial-domain.mov" poster="edits/xenial-domain.jpg" data-start="1.5" controls loop muted playsinline preload="none" aria-label="Day 1 Red Velvet video edit"></video>
+          <div class="shot-copy">
+            <h3>Day 1 Red Velvet</h3>
+            <p>Trending The Quintessential Quintuplets with music called Day 1 by Red Velvet.</p>
+          </div>
+        </article>
+        <article class="shot">
+          <video src="edits/LTRR4PLAYER.mp4" poster="edits/LTRR4PLAYER.jpg" data-start="2.8" controls loop muted playsinline preload="none" aria-label="Looping the Room video"></video>
+          <div class="shot-copy">
+            <h3>Looping the Room</h3>
+            <p>Trending Looping the Room ft. Hatsune by rusino777.</p>
+          </div>
+        </article>
+        <article class="shot">
+          <video src="edits/IMG_553846734.mp4" poster="edits/IMG_553846734.jpg" controls loop muted playsinline preload="none" aria-label="Brain Rot video"></video>
+          <div class="shot-copy">
+            <h3>Brain Rot</h3>
+            <p>Trending Brain Rot ft. Kasane Teto by Tokyo Manaka.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- A second scene. It works the same way, the heading becomes the 3D word. data-nav lights up the Media link here too. -->
+    <section class="media" id="cinematic" data-label="Cinematic" data-nav="media" data-invite="Pick a story." aria-labelledby="cinematic-title">
+      <div class="media-stage">
+        <h2 class="media-title" id="cinematic-title">Cinematic</h2>
+        <article class="shot">
+          <video src="edits/just-friends.mp4" poster="edits/just-friends.jpg" data-start="2" controls loop muted playsinline preload="none" aria-label="Just Friends video"></video>
+          <div class="shot-copy">
+            <h3>Just Friends</h3>
+            <p>Falling for a friend, and never saying it.</p>
+          </div>
+        </article>
+        <article class="shot">
+          <video src="edits/learning-to-let-go.mp4" poster="edits/learning-to-let-go.jpg" data-start="1.2" controls loop muted playsinline preload="none" aria-label="Learning to Let Go video"></video>
+          <div class="shot-copy">
+            <h3>Learning to Let Go</h3>
+            <p>A rainy night, and accepting that someone is gone.</p>
+          </div>
+        </article>
+        <article class="shot">
+          <video src="edits/starting-over.mp4" poster="edits/starting-over.jpg" data-start="1.6" controls loop muted playsinline preload="none" aria-label="Starting Over video"></video>
+          <div class="shot-copy">
+            <h3>Starting Over</h3>
+            <p>Losing an account, and showing up again anyway.</p>
+          </div>
+        </article>
+        <article class="shot">
+          <video src="edits/broken-trust-and-betrayal.mp4" poster="edits/broken-trust-and-betrayal.jpg" data-start="1.2" controls loop muted playsinline preload="none" aria-label="Broken Trust &amp; Betrayal video"></video>
+          <div class="shot-copy">
+            <h3>Broken Trust &amp; Betrayal</h3>
+            <p>When someone makes you doubt every word.</p>
+          </div>
+        </article>
+        <article class="shot">
+          <video src="edits/strangers-with-memories.mp4" poster="edits/strangers-with-memories.jpg" data-start="1.2" controls loop muted playsinline preload="none" aria-label="Strangers With Memories video"></video>
+          <div class="shot-copy">
+            <h3>Strangers With Memories</h3>
+            <p>Two people who once knew everything about each other.</p>
+          </div>
+        </article>
+        <article class="shot">
+          <video src="edits/the-unfinished-passenger.mp4" poster="edits/the-unfinished-passenger.jpg" data-start="1.2" controls loop muted playsinline preload="none" aria-label="The Unfinished Passenger video"></video>
+          <div class="shot-copy">
+            <h3>The Unfinished Passenger</h3>
+            <p>Keeping a seat warm for someone who left.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="gfx shell" id="gfx" data-label="GFX" aria-labelledby="gfx-title">
+      <div class="section-heading">
+        <h2 id="gfx-title" data-split>Roblox GFX<span>.</span></h2>
+        <p class="section-aside">Posed, lit and rendered in Blender.</p>
+      </div>
+      <!-- To add a GFX, copy one <a class="gfx-card"> block and change the file, title and alt text. Square images fit best. -->
+      <div class="gfx-wall">
+        <a class="gfx-card" href="gfx/eyes-on-you.webp" data-title="Eyes on You">
+          <span class="gfx-frame glare" data-pointer><img src="gfx/eyes-on-you.webp" width="1000" height="1000" loading="lazy" decoding="async" alt="Roblox character with long white hair, a large hand resting on their head, on a bright pink background"></span>
+          <span class="gfx-name">Eyes on You</span>
+        </a>
+        <a class="gfx-card" href="gfx/road-silly.webp" data-title="Road Silly">
+          <span class="gfx-frame glare" data-pointer><img src="gfx/road-silly.webp" width="1000" height="1000" loading="lazy" decoding="async" alt="Blond Roblox character in a red hoodie and chains on a road at night, pixel hearts floating above"></span>
+          <span class="gfx-name">Road Silly</span>
+        </a>
+        <a class="gfx-card" href="gfx/standing-behind-weird-wall.webp" data-title="Standing Behind Weird Wall">
+          <span class="gfx-frame glare" data-pointer><img src="gfx/standing-behind-weird-wall.webp" width="1000" height="1000" loading="lazy" decoding="async" alt="Roblox character with a spiked golden crown lounging on a blue beanbag in a dark red cave"></span>
+          <span class="gfx-name">Standing Behind Weird Wall</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="commission shell" id="commission" data-label="Commission" aria-labelledby="commission-title">
+      <div class="section-heading">
+        <h2 id="commission-title" data-split>Commission me<span>.</span></h2>
+        <p class="section-aside">Your idea, made by me.</p>
+      </div>
+      <!-- Live Indonesian time. The working hours are set in app.js (WORK). -->
+      <div class="hours" id="hours" hidden>
+        <p class="hours-clock"><span aria-hidden="true"><span id="hours-time"></span><span class="hours-seconds" id="hours-seconds"></span></span><small>Indonesia, WIB</small></p>
+        <div class="hours-day" aria-hidden="true"><i></i></div>
+        <p class="hours-state"><strong><span id="hours-state"></span></strong><span id="hours-wait"></span></p>
+        <p class="hours-range"><strong id="hours-range"></strong><span id="hours-local"></span></p>
+      </div>
+      <div class="offers">
+        <article class="offer">
+          <div class="offer-art" aria-hidden="true"><img src="gfx/road-silly.webp" loading="lazy" decoding="async" alt=""><img src="gfx/standing-behind-weird-wall.webp" loading="lazy" decoding="async" alt=""><img src="gfx/eyes-on-you.webp" loading="lazy" decoding="async" alt=""></div>
+          <div class="offer-copy">
+            <h3>Roblox GFX</h3>
+            <p>A render of your avatar for a profile picture, thumbnail or poster.</p>
+            <!-- Price: change this line once there is a fixed one. -->
+            <p class="offer-price">Price depends on your idea</p>
+            <a class="offer-order" href="https://wa.me/6287778391246?text=Hi%20yrred%21%20I%20want%20to%20order%20a%20Roblox%20GFX.%0ARoblox%20username%3A%20%0AMy%20idea%3A%20" target="_blank" rel="noopener noreferrer">Order a GFX <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+        <article class="offer offer-video">
+          <div class="offer-art" aria-hidden="true"><img src="edits/broken-trust-and-betrayal.jpg" loading="lazy" decoding="async" alt=""><img src="edits/strangers-with-memories.jpg" loading="lazy" decoding="async" alt=""><img src="edits/just-friends.jpg" loading="lazy" decoding="async" alt=""></div>
+          <div class="offer-copy">
+            <h3>Video edit</h3>
+            <p>A cinematic story or an edit, cut to the song you choose.</p>
+            <!-- To open orders, replace the "Coming soon" line with this button:
+            <a class="offer-order" href="https://wa.me/6287778391246?text=Hi%20yrred%21%20I%20want%20to%20order%20a%20video%20edit.%0ASong%3A%20%0AMy%20idea%3A%20" target="_blank" rel="noopener noreferrer">Order an edit <span aria-hidden="true">↗</span></a> -->
+            <span class="offer-soon"><span class="live-dot" aria-hidden="true"></span> Coming soon</span>
+          </div>
+        </article>
+      </div>
+      <ol class="steps">
+        <li><h3>Send your idea</h3><p>Message me on WhatsApp with what you want and any references.</p></li>
+        <li><h3>Agree on a price</h3><p>You get a price and a date before anything starts.</p></li>
+        <li><h3>Get your files</h3><p>I make it and send you the finished work.</p></li>
+      </ol>
+    </section>
+
+    <section class="latest-section shell" id="latest-section" data-label="Latest" aria-labelledby="latest-title">
+      <h2 class="latest-heading" id="latest-title" data-split>Latest upload<span>.</span></h2>
+      <div class="stack">
+        <div class="stack-item">
+          <a class="latest-card glare" id="latest-upload-card" data-pointer target="_blank" rel="noopener noreferrer" hidden>
+            <span class="latest-thumb"><img id="latest-upload-image" alt=""></span>
+            <span class="play-badge glass" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.2v13.6L19 12Z"/></svg></span>
+            <span class="latest-copy"><span><time id="latest-upload-date"></time><strong class="latest-name" id="latest-upload-title"></strong></span><span class="latest-open">Open video <span aria-hidden="true">↗</span></span></span>
+          </a>
+        </div>
+        <div class="stack-item">
+          <article class="release-card glare glass" data-pointer aria-labelledby="release-title">
+            <span class="release-status"><span class="live-dot" aria-hidden="true"></span> Coming soon</span>
+            <canvas class="release-wave" id="release-wave" aria-hidden="true"></canvas>
+            <div class="release-copy"><h3 id="release-title">New music.</h3><p>Stay tuned</p></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="channels shell" id="stats" data-label="Social" aria-labelledby="channels-title">
+      <div class="section-heading">
+        <h2 id="channels-title" data-split>Follow the trail<span>.</span></h2>
+        <p class="section-aside">Choose your own rabbit hole.</p>
+      </div>
+      <div class="bento" id="channel-list">
+        <a class="tile tile-contact glare glass" id="contact-tile" data-pointer href="mailto:krysderee@gmail.com">
+          <span class="signal-period" id="signal-period"></span>
+          <span class="tile-big">Get in touch <span aria-hidden="true">↗</span></span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer glass shell">
+    <div class="footer-meta">
+      <span class="footer-kicker">ay, what are you lookin at?</span>
+      <span class="footer-copyright">© 2026 yrred. All rights reserved.</span>
+      <a class="footer-top" href="#top">Back to top <span aria-hidden="true">↑</span></a>
+    </div>
+    <a class="footer-brand" href="#top" aria-label="Back to top" data-letters>yrred</a>
+  </footer>
+
+  <aside class="cookie-banner glass" id="cookie-banner" role="dialog" aria-label="Cookie preferences">
+    <div class="cookie-copy">
+      <strong>Cookie preferences</strong>
+      <p>We only save your choice in a cookie. No ad or analytics cookies are active.</p>
+    </div>
+    <div class="cookie-actions">
+      <button type="button" data-cookie-choice="declined">Decline</button>
+      <button type="button" data-cookie-choice="accepted">Accept</button>
+    </div>
+  </aside>
+</body>
+</html>
