@@ -145,16 +145,25 @@ refreshDiscordStats();
 window.setInterval(refreshDiscordStats, 60 * 1000);
 
 // Live Indonesian time (WIB, UTC+7 all year) and working hours. Change OPEN and CLOSE to move the hours.
-const WORK = { OPEN: 10, CLOSE: 22 };
+// DAYS_OFF counts from Sunday = 0 to Saturday = 6. The "Mon to Fri" text is in setupHours.
+const WORK = { OPEN: 10, CLOSE: 22, DAYS_OFF: [0, 6] };
 
 function updateClock() {
   const now = new Date(Date.now() + 7 * 3600 * 1000); // read with the UTC getters, this is WIB
   const two = (value) => String(value).padStart(2, '0');
   const [hours, minutes, seconds] = [now.getUTCHours(), now.getUTCMinutes(), now.getUTCSeconds()];
   const day = hours * 60 + minutes;
-  const open = hours >= WORK.OPEN && hours < WORK.CLOSE;
-  const left = ((open ? WORK.CLOSE : WORK.OPEN) * 60 - day + 1440) % 1440;
-  const wait = [left >= 60 && `${Math.floor(left / 60)}h`, left % 60 && `${left % 60}m`].filter(Boolean).join(' ');
+  const isOff = (ahead) => WORK.DAYS_OFF.includes((now.getUTCDay() + ahead) % 7);
+  const open = !isOff(0) && hours >= WORK.OPEN && hours < WORK.CLOSE;
+  // Closed: count to the next opening, past any days off.
+  let ahead = 0;
+  if (!open) {
+    if (hours >= WORK.OPEN) ahead = 1;
+    while (ahead < 7 && isOff(ahead)) ahead += 1;
+  }
+  const left = ahead * 1440 + (open ? WORK.CLOSE : WORK.OPEN) * 60 - day;
+  const parts = [[Math.floor(left / 1440), 'd'], [Math.floor(left / 60) % 24, 'h'], [left % 60, 'm']];
+  const wait = parts.filter(([value]) => value).slice(0, 2).map(([value, unit]) => value + unit).join(' ');
   const write = (selector, text) => {
     const element = document.querySelector(selector);
     if (element && element.textContent !== text) element.textContent = text;
@@ -164,10 +173,11 @@ function updateClock() {
   write('#signal-period', `${two(hours)}:${two(minutes)} WIB`);
   write('#hours-time', `${two(hours)}:${two(minutes)}`);
   write('#hours-seconds', `:${two(seconds)}`);
-  write('#hours-state', open ? 'Open now' : 'Closed now');
+  write('#hours-state', open ? 'Open now' : isOff(0) ? 'Day off' : 'Closed now');
   write('#hours-wait', open ? `Closes in ${wait}` : `Opens in ${wait}`);
   const panel = document.querySelector('#hours');
   panel.classList.toggle('is-open', open);
+  panel.classList.toggle('is-off', isOff(0));
   panel.style.setProperty('--now', ((day + seconds / 60) / 1440).toFixed(5));
   panel.hidden = false;
 }
@@ -177,7 +187,7 @@ function setupHours() {
   panel.style.setProperty('--open', WORK.OPEN / 24);
   panel.style.setProperty('--close', WORK.CLOSE / 24);
   const label = (hour) => `${hour % 12 || 12} ${hour < 12 ? 'AM' : 'PM'}`;
-  document.querySelector('#hours-range').textContent = `${label(WORK.OPEN)} to ${label(WORK.CLOSE)} WIB`;
+  document.querySelector('#hours-range').textContent = `Mon to Fri, ${`${label(WORK.OPEN)} to ${label(WORK.CLOSE)} WIB`.replaceAll(' ', '\u00a0')}`;
   // Visitors outside WIB also see the hours on their own clock.
   if (new Date().getTimezoneOffset() !== -420) {
     const local = (hour) => new Date(Date.UTC(2000, 0, 1, hour - 7) - new Date().getTimezoneOffset() * 60000)
