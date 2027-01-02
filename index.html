@@ -22,15 +22,15 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400&family=Manrope:wght@200..800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=bar-1">
+  <link rel="stylesheet" href="styles.css?v=pay-1">
   <script>
     // The intro plays once per visit, not on every reload.
     try { if (sessionStorage.getItem('yrred_intro')) document.documentElement.classList.add('skip-loader'); } catch {}
   </script>
   <script src="cookie-consent.js?v=1" defer></script>
-  <script src="motion.js?v=bar-1" defer></script>
-  <script src="camera.js?v=bar-1" defer></script>
-  <script src="app.js?v=bar-1" defer></script>
+  <script src="motion.js?v=pay-1" defer></script>
+  <script src="camera.js?v=pay-1" defer></script>
+  <script src="app.js?v=pay-1" defer></script>
 </head>
 <body>
   <div class="loading-screen" id="loading-screen" role="status" aria-label="Loading website">
@@ -246,6 +246,15 @@
         <li><h3>Agree on a price</h3><p>You get a price and a date before anything starts.</p></li>
         <li><h3>Get your files</h3><p>I make it and send you the finished work.</p></li>
       </ol>
+      <!-- Only says how to pay. The QRIS code and PayPal details are sent on WhatsApp. -->
+      <div class="pay">
+        <h3>How to pay</h3>
+        <dl>
+          <div><dt>In Indonesia</dt><dd><strong>QRIS</strong>Any e-wallet or banking app.</dd></div>
+          <div><dt>Outside Indonesia</dt><dd><strong>PayPal</strong>From any country PayPal supports.</dd></div>
+        </dl>
+        <p>I send the payment details on WhatsApp once we agree on a price.</p>
+      </div>
     </section>
 
     <section class="latest-section shell" id="latest-section" data-label="Latest" aria-labelledby="latest-title">
